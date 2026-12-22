@@ -36,6 +36,16 @@ Auto-detected targets: `hermes`, `claude`, `codex`, `cursor`. A target whose con
 
 No file changes before approval. No commit without a plan. Full text in [`AGENTS.md`](AGENTS.md).
 
+## Grounding
+
+Claims get labeled inline so I can tell fact from inference:
+
+- `[verified: <source>]` — read it, source named and openable.
+- `[unverified]` — plausible, not checked.
+- `[guess]` — inference from patterns or analogy.
+
+Unverifiable means "I could not find this", never a likely-sounding invention.
+
 ## Adding a skill
 
 Drop a folder under `skills/` containing a `SKILL.md` with YAML frontmatter (`name`, `description`), commit, and re-run `install.sh`. The folder name must match the frontmatter `name`.
