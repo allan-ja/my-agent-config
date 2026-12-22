@@ -1,0 +1,45 @@
+# my-agent-config
+
+My portable agent configuration. One clone, one command, and any coding agent works the way I work.
+
+## Install
+
+```bash
+git clone https://github.com/allan-ja/my-agent-config.git ~/my-agent-config
+cd ~/my-agent-config && ./install.sh
+```
+
+Then restart your agent — skills and context files are indexed at session start.
+
+```bash
+./install.sh hermes       # one target only
+./install.sh project      # install into the current project instead of your home config
+./install.sh --link       # symlink instead of copy, so edits here apply everywhere
+```
+
+Auto-detected targets: `hermes`, `claude`, `codex`, `cursor`. A target whose config directory does not exist is skipped. An existing `AGENTS.md` / `CLAUDE.md` is backed up with a timestamp before replacement.
+
+## What's in here
+
+| File | Purpose |
+| --- | --- |
+| `AGENTS.md` | How I work. The Spec → Acknowledge → Execute loop and the hard rules. |
+| `skills/i-have-adhd/` | Output style: action first, numbered steps, no preamble. |
+| `skills/systematic-debugging/` | Root-cause debugging: understand the failure before changing code. |
+| `install.sh` | Installer. |
+
+## The loop
+
+1. **Spec** — goal, scope, constraints, what "done" means. No changes yet.
+2. **Acknowledge** — numbered plan with time estimates. Wait for explicit go-ahead.
+3. **Execute** — work the steps, restate progress every turn, verify with real output.
+
+No file changes before approval. No commit without a plan. Full text in [`AGENTS.md`](AGENTS.md).
+
+## Adding a skill
+
+Drop a folder under `skills/` containing a `SKILL.md` with YAML frontmatter (`name`, `description`), commit, and re-run `install.sh`. The folder name must match the frontmatter `name`.
+
+## Credits
+
+`skills/i-have-adhd/` is adapted from [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) (MIT).
