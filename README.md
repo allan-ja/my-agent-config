@@ -40,6 +40,7 @@ Auto-detected targets: `hermes`, `claude`, `codex`, `cursor`. A target whose con
 | `INSTALL.md` | Install procedure the pasted prompt tells the agent to follow. |
 | `skills/i-have-adhd/` | Output style: action first, numbered steps, no preamble. |
 | `skills/systematic-debugging/` | Root-cause debugging: understand the failure before changing code. |
+| `skills/how-i-work/` | `AGENTS.md` packaged as a Hermes skill (Hermes ignores a home-level `AGENTS.md`). |
 | `install.sh` | Installer. |
 
 ## The loop
