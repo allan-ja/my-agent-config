@@ -4,12 +4,23 @@ My portable agent configuration. One clone, one command, and any coding agent wo
 
 ## Install
 
+Paste this into any coding agent's chat:
+
+```
+Install my agent config from https://github.com/allan-ja/my-agent-config, refer to the repo's INSTALL.md for instructions.
+```
+
+Then restart the agent — skills and context files are indexed at session start.
+
+The agent reads [`INSTALL.md`](INSTALL.md), which tells it exactly which three files to fetch and where they go for Hermes, Claude Code, Codex, and Cursor.
+
+<details>
+<summary>Or install it yourself with the script</summary>
+
 ```bash
 git clone https://github.com/allan-ja/my-agent-config.git ~/my-agent-config
 cd ~/my-agent-config && ./install.sh
 ```
-
-Then restart your agent — skills and context files are indexed at session start.
 
 ```bash
 ./install.sh hermes       # one target only
@@ -19,11 +30,14 @@ Then restart your agent — skills and context files are indexed at session star
 
 Auto-detected targets: `hermes`, `claude`, `codex`, `cursor`. A target whose config directory does not exist is skipped. An existing `AGENTS.md` / `CLAUDE.md` is backed up with a timestamp before replacement.
 
+</details>
+
 ## What's in here
 
 | File | Purpose |
 | --- | --- |
 | `AGENTS.md` | How I work. The Spec → Acknowledge → Execute loop and the hard rules. |
+| `INSTALL.md` | Install procedure the pasted prompt tells the agent to follow. |
 | `skills/i-have-adhd/` | Output style: action first, numbered steps, no preamble. |
 | `skills/systematic-debugging/` | Root-cause debugging: understand the failure before changing code. |
 | `install.sh` | Installer. |
